@@ -1,14 +1,14 @@
-# zteplus-plugin-box（ZTEPlus 共享运行时）
+# zteplus-plugin-box（ZTEPlus 官方插件合体底座 · 公共组件）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**`zteplus-box`** 是 ZTEPlus `v2.1.0+` 官方提供的 **8 合 1 Multi-call 共享 Go 运行时**（RPKG v1.1 `kind: "runtime"` + `entry_mode: "xz_runtime"`）。
+**`zteplus-box`** 是 ZTEPlus `v2.1.0+` 官方提供的 **8 合 1 公共组件底座**（RPKG v1.1 `kind: "runtime"` + `entry_mode: "xz_runtime"`）。
 
-将 8 款官方插件的控制面合并为单一静态 ARM64 二进制，各插件仍以**完全独立的进程、独立 cgroup 与独立权限**运行，但共享同一份 Go 运行时与代码页缓存：
+它类似 BusyBox，将 8 款官方插件的控制面静态编入单一 ARM64 二进制；各插件仍以**完全独立的进程、独立 cgroup 与独立权限**运行，但共用同一份 Go 运行时与代码页缓存：
 
-- **闪存节省 ~82%**：装齐 8 款官方插件薄壳（`-shared.rpkg`）+ 1 份 `zteplus-box`，总闪存从 ~15.8 MiB 降至 ~3.0 MiB
+- **闪存节省 ~82%**：装完这 1 个底座后，8 款官方插件只需装 `9–30 KiB` 轻量版（`-shared.rpkg`），总闪存从 ~15.8 MiB 降至 ~3.0 MiB
 - **物理内存（PSS）节省 ~60%**：多进程同时在线时共享一份可执行代码页
-- **零破坏兼容**：既支持配合约 `8–21 KiB` 的官方薄壳插件（`-shared.rpkg`）使用，也可被已安装的官方独立包自动软复用
+- **零破坏兼容**：既支持配合轻量版插件（`-shared.rpkg`）使用，也可被已安装的官方独立包自动软复用
 
 ## 包含的 8 个官方插件 Applet（`v2.3.0`）
 
@@ -28,8 +28,14 @@
 ## 使用方式
 
 1. 升级路由器端 ZTEPlus 至 **`v2.1.0+`**。
-2. 在 Web 控制台「插件中心 → 社区插件市场」搜索并安装 **ZTEPlus 共享运行时（`zteplus-box`）**。
-3. 之后在市场安装或更新官方插件时，ZTEPlus 会自动优先匹配 **`-shared.rpkg` 薄壳变体**（单包仅 ~8–15 KiB，Tailscale 精简薄壳仅携带 `tailscaled`）。
+2. 在 Web 控制台「插件中心 → 社区插件市场」搜索并安装 **ZTEPlus 公共组件（`zteplus-box`）**（安装任意官方插件时若未装底座，面板也支持一键顺带安装）。
+3. 之后在市场安装或更新官方插件时，ZTEPlus 会自动优先匹配 **`-shared.rpkg` 轻量版**（单包仅 ~9–30 KiB，Tailscale 精简轻量版仅携带 `tailscaled`）。
+
+## 给第三方插件开发者
+
+- **`zteplus-box` 是静态多合一二进制（类似 BusyBox），并非通用 Go / 脚本解释器**：它仅内置上表 8 个官方插件模块，不能直接加载任意外部 Go 代码。
+- **复用内置模块**：如果第三方薄壳、定制前端或编排插件底层调用的正是上述 8 个模块之一，可以直接在 `manifest.json` 声明 `requires_pkg` 依赖 `zteplus-box`。
+- **自建社区共享底座（开放机制）**：RPKG v1.1 的 `kind: "runtime"` + `requires_pkg` 对所有社区插件开放。如果你有多个插件或希望把共用核心（如代理核、CLI 工具集）抽出来给多个薄壳复用以省闪存，可以按相同格式发布自己的社区 `runtime` 共享包（也欢迎参考主仓 [`tools/multicall_box/build_box.py`](https://github.com/MiohalationM/zteplus/blob/main/tools/multicall_box/build_box.py)）。
 
 ## 本地可复现构建
 
