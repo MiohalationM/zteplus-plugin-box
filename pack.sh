@@ -29,7 +29,7 @@ echo "[1/4] Building rpkg CLI..."
   GOPROXY=off GOSUMDB=off go build -trimpath -buildvcs=false -o "${SCRATCH}/rpkg" ./cmd/rpkg
 )
 
-echo "[2/4] Building 7-in-1 linux/arm64 zteplus-box (${APPLETS})..."
+echo "[2/4] Building 8-in-1 linux/arm64 zteplus-box (${APPLETS})..."
 BUILD_ARGS=(
   "${BUILD_BOX_PY}"
   --plugins-dir "${PLUGINS_DIR}"
