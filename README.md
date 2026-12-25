@@ -10,18 +10,18 @@
 - **物理内存（PSS）节省 ~60%**：多进程同时在线时共享一份可执行代码页
 - **零破坏兼容**：既支持配合轻量版插件（`-shared.rpkg`）使用，也可被已安装的官方独立包自动软复用
 
-## 包含的 8 个官方插件 Applet（`v2.3.0`）
+## 包含的 8 个官方插件 Applet（`v2.3.1`）
 
 | Applet | 官方插件仓库 | 源码版本 | 源码提交 |
 |---|---|---|---|
-| `lan-speed` | [`MiohalationM/zteplus-plugin-lan-speed`](https://github.com/MiohalationM/zteplus-plugin-lan-speed) | `v1.1.1` | `021c801` |
-| `ddns` | [`MiohalationM/zteplus-plugin-ddns`](https://github.com/MiohalationM/zteplus-plugin-ddns) | `v1.1.1` | `3dc032b` |
-| `home-dns` | [`MiohalationM/zteplus-plugin-home-dns`](https://github.com/MiohalationM/zteplus-plugin-home-dns) | `v1.1.0` | `981c45d` |
-| `net-capture` | [`MiohalationM/zteplus-plugin-net-capture`](https://github.com/MiohalationM/zteplus-plugin-net-capture) | `v1.1.0` | `da18817` |
-| `smart-qos` | [`MiohalationM/zteplus-plugin-smart-qos`](https://github.com/MiohalationM/zteplus-plugin-smart-qos) | `v1.1.0` | `a49092e` |
-| `tailscale-ui` | [`MiohalationM/zteplus-plugin-tailscale`](https://github.com/MiohalationM/zteplus-plugin-tailscale) | `v1.1.0` | `52b2da6` |
-| `wg-panel` | [`MiohalationM/zteplus-plugin-wireguard`](https://github.com/MiohalationM/zteplus-plugin-wireguard) | `v1.1.0` | `61e6822` |
-| `ssh-tunnel` | [`MiohalationM/zteplus-plugin-ssh-tunnel`](https://github.com/MiohalationM/zteplus-plugin-ssh-tunnel) | `v1.1.0` | `182a2bd` |
+| `lan-speed` | [`MiohalationM/zteplus-plugin-lan-speed`](https://github.com/MiohalationM/zteplus-plugin-lan-speed) | `v1.1.2` | `513800b` |
+| `ddns` | [`MiohalationM/zteplus-plugin-ddns`](https://github.com/MiohalationM/zteplus-plugin-ddns) | `v1.1.2` | `8e378f8` |
+| `home-dns` | [`MiohalationM/zteplus-plugin-home-dns`](https://github.com/MiohalationM/zteplus-plugin-home-dns) | `v1.1.1` | `4544256` |
+| `net-capture` | [`MiohalationM/zteplus-plugin-net-capture`](https://github.com/MiohalationM/zteplus-plugin-net-capture) | `v1.1.1` | `926cd00` |
+| `smart-qos` | [`MiohalationM/zteplus-plugin-smart-qos`](https://github.com/MiohalationM/zteplus-plugin-smart-qos) | `v1.1.1` | `bd30374` |
+| `tailscale-ui` | [`MiohalationM/zteplus-plugin-tailscale`](https://github.com/MiohalationM/zteplus-plugin-tailscale) | `v1.1.1` | `051a29e` |
+| `wg-panel` | [`MiohalationM/zteplus-plugin-wireguard`](https://github.com/MiohalationM/zteplus-plugin-wireguard) | `v1.1.1` | `eb96328` |
+| `ssh-tunnel` | [`MiohalationM/zteplus-plugin-ssh-tunnel`](https://github.com/MiohalationM/zteplus-plugin-ssh-tunnel) | `v1.1.1` | `c55e0e2` |
 
 > 注：`tailscale-ui` 为 Tailscale 控制面板进程；`tailscaled` 主守护进程仍由 `tailscale` 插件包的精简/完整变体单独携带。
 
@@ -44,7 +44,7 @@
 ```bash
 ZTEPLUS_ROOT=/path/to/zteplus \
 ZTEPLUS_PLUGINS_DIR=/path/to/official-plugins \
-bash pack.sh ./zteplus-box-2.3.0-arm64.rpkg
+bash pack.sh ./zteplus-box-2.3.1-arm64.rpkg
 ```
 
 如需仅勾选部分插件自定义编译，可通过 `ZTEPLUS_BOX_APPLETS=stdlib-5` 或逗号分隔列表指定（详见主仓库 `tools/multicall_box/README.md`）。
