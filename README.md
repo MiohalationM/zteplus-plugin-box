@@ -2,15 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**`zteplus-box`** 是 ZTEPlus `v2.1.0+` 官方提供的 **8 合 1 公共组件底座**（RPKG v1.1 `kind: "runtime"` + `entry_mode: "xz_runtime"`）。
+**`zteplus-box`** 是 ZTEPlus `v2.1.0+` 官方提供的 **9 合 1 公共组件底座**（RPKG v1.1 `kind: "runtime"` + `entry_mode: "xz_runtime"`）。
 
-它类似 BusyBox，将 8 款官方插件的控制面静态编入单一 ARM64 二进制；各插件仍以**完全独立的进程、独立 cgroup 与独立权限**运行，但共用同一份 Go 运行时与代码页缓存：
+它类似 BusyBox，将 9 款官方插件的控制面静态编入单一 ARM64 二进制；各插件仍以**完全独立的进程、独立 cgroup 与独立权限**运行，但共用同一份 Go 运行时与代码页缓存：
 
-- **闪存节省 ~82%**：装完这 1 个底座后，8 款官方插件只需装 `9–30 KiB` 轻量版（`-shared.rpkg`），总闪存从 ~15.8 MiB 降至 ~3.0 MiB
+- **闪存节省 ~82%**：装完这 1 个底座后，9 款官方插件只需装 `8–30 KiB` 轻量版（`-shared.rpkg`），总闪存从 ~17.8 MiB 降至 ~3.0 MiB
 - **物理内存（PSS）节省 ~60%**：多进程同时在线时共享一份可执行代码页
 - **零破坏兼容**：既支持配合轻量版插件（`-shared.rpkg`）使用，也可被已安装的官方独立包自动软复用
 
-## 包含的 8 个官方插件 Applet（`v2.3.1`）
+## 包含的 9 个官方插件 Applet（`v2.4.0`）
 
 | Applet | 官方插件仓库 | 源码版本 | 源码提交 |
 |---|---|---|---|
@@ -21,7 +21,8 @@
 | `smart-qos` | [`MiohalationM/zteplus-plugin-smart-qos`](https://github.com/MiohalationM/zteplus-plugin-smart-qos) | `v1.1.1` | `bd30374` |
 | `tailscale-ui` | [`MiohalationM/zteplus-plugin-tailscale`](https://github.com/MiohalationM/zteplus-plugin-tailscale) | `v1.1.1` | `051a29e` |
 | `wg-panel` | [`MiohalationM/zteplus-plugin-wireguard`](https://github.com/MiohalationM/zteplus-plugin-wireguard) | `v1.1.1` | `eb96328` |
-| `ssh-tunnel` | [`MiohalationM/zteplus-plugin-ssh-tunnel`](https://github.com/MiohalationM/zteplus-plugin-ssh-tunnel) | `v1.1.1` | `c55e0e2` |
+| `ssh-tunnel` | [`MiohalationM/zteplus-plugin-ssh-tunnel`](https://github.com/MiohalationM/zteplus-plugin-ssh-tunnel) | `v1.1.2` | `a2e7198` |
+| `mcast-relay` | [`MiohalationM/zteplus-plugin-mcast-relay`](https://github.com/MiohalationM/zteplus-plugin-mcast-relay) | `v1.0.0` | `546c5ae` |
 
 > 注：`tailscale-ui` 为 Tailscale 控制面板进程；`tailscaled` 主守护进程仍由 `tailscale` 插件包的精简/完整变体单独携带。
 
@@ -33,8 +34,8 @@
 
 ## 给第三方插件开发者
 
-- **`zteplus-box` 是静态多合一二进制（类似 BusyBox），并非通用 Go / 脚本解释器**：它仅内置上表 8 个官方插件模块，不能直接加载任意外部 Go 代码。
-- **复用内置模块**：如果第三方薄壳、定制前端或编排插件底层调用的正是上述 8 个模块之一，可以直接在 `manifest.json` 声明 `requires_pkg` 依赖 `zteplus-box`。
+- **`zteplus-box` 是静态多合一二进制（类似 BusyBox），并非通用 Go / 脚本解释器**：它仅内置上表 9 个官方插件模块，不能直接加载任意外部 Go 代码。
+- **复用内置模块**：如果第三方薄壳、定制前端或编排插件底层调用的正是上述 9 个模块之一，可以直接在 `manifest.json` 声明 `requires_pkg` 依赖 `zteplus-box`。
 - **自建社区共享底座（开放机制）**：RPKG v1.1 的 `kind: "runtime"` + `requires_pkg` 对所有社区插件开放。如果你有多个插件或希望把共用核心（如代理核、CLI 工具集）抽出来给多个薄壳复用以省闪存，可以按相同格式发布自己的社区 `runtime` 共享包（也欢迎参考主仓 [`tools/multicall_box/build_box.py`](https://github.com/MiohalationM/zteplus/blob/main/tools/multicall_box/build_box.py)）。
 
 ## 本地可复现构建
@@ -44,7 +45,7 @@
 ```bash
 ZTEPLUS_ROOT=/path/to/zteplus \
 ZTEPLUS_PLUGINS_DIR=/path/to/official-plugins \
-bash pack.sh ./zteplus-box-2.3.1-arm64.rpkg
+bash pack.sh ./zteplus-box-2.4.0-arm64.rpkg
 ```
 
 如需仅勾选部分插件自定义编译，可通过 `ZTEPLUS_BOX_APPLETS=stdlib-5` 或逗号分隔列表指定（详见主仓库 `tools/multicall_box/README.md`）。
