@@ -53,6 +53,9 @@ PACK_ARGS=(
   -asset "README.md=${PLUGIN_DIR}/README.md"
   -out "${OUT_PKG}"
 )
+if [[ -f "${REPO_ROOT}/THIRD_PARTY_NOTICES.md" ]]; then
+  PACK_ARGS+=(-asset "THIRD_PARTY_LICENSES.txt=${REPO_ROOT}/THIRD_PARTY_NOTICES.md")
+fi
 if [[ -n "${SIGN_KEY}" ]]; then
   PACK_ARGS+=(-key "${SIGN_KEY}")
 fi
